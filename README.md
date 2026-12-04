@@ -9,3 +9,5 @@ Python, FastAPI, MySQL, Gemini API, pypdf, HTML/CSS/JavaScript
 
 ## Roadmap
 See ROADMAP.md
+
+![ER Diagram](docs/er-diagram.png)
