@@ -1,2 +1,11 @@
-# documind
-AI-powered document Q&amp;A app built with FastAPI, MySQL and Gemini
+# DocuMind
+
+AI-powered document Q&A workspace. Upload a PDF or TXT file and ask questions about it.
+
+**Status:** Under development
+
+## Tech Stack
+Python, FastAPI, MySQL, Gemini API, pypdf, HTML/CSS/JavaScript
+
+## Roadmap
+See ROADMAP.md
