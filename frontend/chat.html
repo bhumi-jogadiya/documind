@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocuMind - Chat</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <a href="dashboard.html">&larr; Documents</a>
+      <strong id="chat-title">Chat</strong>
+    </div>
+    <div class="actions">
+      <button id="export-md" class="btn secondary" type="button">Export .md</button>
+      <button id="export-txt" class="btn secondary" type="button">Export .txt</button>
+    </div>
+  </header>
+
+  <main class="chat-wrap">
+    <div id="messages" class="messages"></div>
+    <form id="chat-form" class="chat-form">
+      <input type="text" id="question" placeholder="Ask a question about this document..."
+             maxlength="500" autocomplete="off" required>
+      <button id="send-btn" type="submit">Send</button>
+    </form>
+    <p id="message" class="message" role="alert"></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
