@@ -2,7 +2,7 @@ import os
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from sqlalchemy.orm import Session
-
+from app.services.chunk_service import chunk_pages
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
 from app.models.document import Document, DocumentChunk
@@ -47,12 +47,12 @@ def upload_document(
     db.add(document)
     db.flush()  # assigns document_id without finishing the transaction
 
-    for page in pages:
+    for chunk in chunk_pages(pages):
         db.add(
             DocumentChunk(
                 document_id=document.document_id,
-                chunk_text=page["text"],
-                page_number=page["page_number"],
+                chunk_text=chunk["text"],
+                page_number=chunk["page_number"],
             )
         )
 
