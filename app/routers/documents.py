@@ -1,13 +1,14 @@
 import os
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from sqlalchemy.orm import Session
 from app.services.chunk_service import chunk_pages
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
 from app.models.document import Document, DocumentChunk
 from app.models.user import User
-from app.schemas.document import DocumentDetail, DocumentResponse
+from app.schemas.document import ChunkResult, DocumentDetail, DocumentResponse
+from app.services.retrieval_service import search_chunks
 from app.services.file_service import validate_and_save_file
 from app.services.text_service import extract_pages
 
@@ -109,3 +110,14 @@ def delete_document(
 
     db.delete(document)  # chunks and chat sessions are deleted automatically (cascade)
     db.commit()
+@router.get("/{document_id}/search", response_model=list[ChunkResult])
+def search_document(
+    document_id: int,
+    q: str = Query(min_length=2, max_length=200),
+    limit: int = Query(default=5, ge=1, le=10),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    # Raises 404 if the document is not owned by this user
+    get_user_document(db, document_id, current_user)
+    return search_chunks(db, document_id, q, limit)
