@@ -19,3 +19,5 @@ class ChunkResult(BaseModel):
     page_number: int | None = None
     chunk_text: str
     score: float
+class SummaryResponse(BaseModel):
+    summary: str
