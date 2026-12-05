@@ -1,15 +1,13 @@
 from pathlib import Path
 
+from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
-from app.routers import auth, chat, documents
-from fastapi import Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.core.database import get_db
-from fastapi import FastAPI
-
 from app.core.config import APP_NAME, APP_VERSION
+from app.core.database import get_db
+from app.routers import auth, chat, documents
 
 app = FastAPI(
     title=APP_NAME,

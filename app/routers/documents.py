@@ -2,16 +2,22 @@ import os
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from sqlalchemy.orm import Session
-from app.services.chunk_service import chunk_pages
+
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
 from app.models.document import Document, DocumentChunk
 from app.models.user import User
-from app.schemas.document import ChunkResult, DocumentDetail, DocumentResponse, SummaryResponse
-from app.services.retrieval_service import search_chunks
+from app.schemas.document import (
+    ChunkResult,
+    DocumentDetail,
+    DocumentResponse,
+    SummaryResponse,
+)
+from app.services.chunk_service import chunk_pages
 from app.services.file_service import validate_and_save_file
-from app.services.text_service import extract_pages
 from app.services.gemini_service import generate_summary
+from app.services.retrieval_service import search_chunks
+from app.services.text_service import extract_pages
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 

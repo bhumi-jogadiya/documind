@@ -36,3 +36,21 @@ See ROADMAP.md
 - Persistent multi-turn chat sessions with saved history
 - Document summaries generated with Gemini
 - Export chat notes as Markdown or plain text
+
+![CI](https://github.com/bhumi-jogadiya/documind/actions/workflows/ci.yml/badge.svg)
+
+## Run the tests
+Create a MySQL database whose name ends with `_test`, set `TEST_DATABASE_URL` in `.env`, then run:
+
+```
+python -m pytest -v
+```
+
+## Run with Docker
+Set `SECRET_KEY` (and optionally `GEMINI_API_KEY`) in `.env`, then:
+
+```
+docker compose up --build
+```
+
+Open http://localhost:8000/app/
