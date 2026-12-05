@@ -40,11 +40,11 @@ jobs:
 
   docker:
     runs-on: ubuntu-latest
+    env:
+      SECRET_KEY: ci-secret-key-not-for-production
     steps:
       - uses: actions/checkout@v4
       - name: Build and start the stack
-        env:
-          SECRET_KEY: ci-secret-key-not-for-production
         run: docker compose up -d --build
       - name: Wait for the app and check the database connection
         run: |
@@ -52,5 +52,6 @@ jobs:
             if curl -fs http://localhost:8000/health/db; then exit 0; fi
             sleep 5
           done
+          docker compose ps
           docker compose logs
           exit 1
