@@ -1,0 +1,6 @@
+target-version = "py311"
+extend-exclude = ["alembic"]
+
+[lint]
+select = ["E", "F", "I"]  # errors, pyflakes, import sorting
+ignore = ["E501"]         # line length is not enforced
