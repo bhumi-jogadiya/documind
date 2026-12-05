@@ -23,3 +23,4 @@ See ROADMAP.md
 - Overlapping text chunking with page numbers
 - Keyword retrieval using MySQL FULLTEXT search
 - Unit tests for the chunking logic (run with `python -m pytest`)
+- AI question answering over documents with Gemini, grounded in retrieved chunks with page references
