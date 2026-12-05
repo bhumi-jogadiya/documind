@@ -1,3 +1,4 @@
+from app.routers import auth
 from fastapi import Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -12,7 +13,7 @@ app = FastAPI(
     description="AI-powered document Q&A API",
     version=APP_VERSION,
 )
-
+app.include_router(auth.router)
 
 @app.get("/health")
 def health_check():

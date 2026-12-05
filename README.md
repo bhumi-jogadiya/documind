@@ -7,6 +7,10 @@ AI-powered document Q&A workspace. Upload a PDF or TXT file and ask questions ab
 ## Tech Stack
 Python, FastAPI, MySQL, Gemini API, pypdf, HTML/CSS/JavaScript
 
+## Features (so far)
+- User signup and login with bcrypt password hashing
+- JWT authentication with protected routes
+
 ## Roadmap
 See ROADMAP.md
 
