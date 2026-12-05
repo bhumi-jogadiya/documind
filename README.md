@@ -2,6 +2,14 @@
 
 AI-powered document Q&A workspace. Upload a PDF or TXT file and ask questions about it.
 
+## Screenshots
+
+| Login | Dashboard | Chat |
+|---|---|---|
+| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) | ![Chat](docs/screenshots/chat.png) |
+
+## Run the app
+After starting the server with `uvicorn app.main:app --reload`, open http://127.0.0.1:8000/app/
 **Status:** Under development
 
 ## Tech Stack
