@@ -1,4 +1,6 @@
+from pathlib import Path
 
+from fastapi.staticfiles import StaticFiles
 from app.routers import auth, chat, documents
 from fastapi import Depends
 from sqlalchemy import text
@@ -26,3 +28,5 @@ def health_check():
 def database_health(db: Session = Depends(get_db)):
     db.execute(text("SELECT 1"))
     return {"database": "connected"}
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+app.mount("/app", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

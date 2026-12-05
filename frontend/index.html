@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocuMind - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="auth-card">
+    <h1>DocuMind</h1>
+    <p class="subtitle">Ask questions about your documents</p>
+
+    <div class="tabs">
+      <button id="tab-login" class="tab active" type="button">Login</button>
+      <button id="tab-signup" class="tab" type="button">Sign up</button>
+    </div>
+
+    <form id="login-form">
+      <label>Email
+        <input type="email" id="login-email" required>
+      </label>
+      <label>Password
+        <input type="password" id="login-password" required>
+      </label>
+      <button type="submit">Login</button>
+    </form>
+
+    <form id="signup-form" hidden>
+      <label>Name
+        <input type="text" id="signup-name" minlength="2" required>
+      </label>
+      <label>Email
+        <input type="email" id="signup-email" required>
+      </label>
+      <label>Password (at least 8 characters)
+        <input type="password" id="signup-password" minlength="8" required>
+      </label>
+      <button type="submit">Create account</button>
+    </form>
+
+    <p id="message" class="message" role="alert"></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
