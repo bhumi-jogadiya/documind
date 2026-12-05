@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocuMind - Documents</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>DocuMind</h1>
+    <button id="logout-btn" class="btn secondary" type="button">Logout</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Upload a document</h2>
+      <form id="upload-form">
+        <input type="file" id="file-input" accept=".pdf,.txt" required>
+        <button id="upload-btn" type="submit">Upload</button>
+      </form>
+      <p id="message" class="message" role="alert"></p>
+    </section>
+
+    <section class="card">
+      <h2>Your documents</h2>
+      <p id="empty" class="empty" hidden>No documents yet. Upload a PDF or TXT file above.</p>
+      <ul id="doc-list" class="doc-list"></ul>
+    </section>
+
+    <section id="summary-box" class="card" hidden>
+      <h2 id="summary-title">Summary</h2>
+      <p id="summary-text"></p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
