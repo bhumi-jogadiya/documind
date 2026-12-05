@@ -7,10 +7,11 @@ from app.core.database import get_db
 from app.core.dependencies import get_current_user
 from app.models.document import Document, DocumentChunk
 from app.models.user import User
-from app.schemas.document import ChunkResult, DocumentDetail, DocumentResponse
+from app.schemas.document import ChunkResult, DocumentDetail, DocumentResponse, SummaryResponse
 from app.services.retrieval_service import search_chunks
 from app.services.file_service import validate_and_save_file
 from app.services.text_service import extract_pages
+from app.services.gemini_service import generate_summary
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 
@@ -121,3 +122,19 @@ def search_document(
     # Raises 404 if the document is not owned by this user
     get_user_document(db, document_id, current_user)
     return search_chunks(db, document_id, q, limit)
+
+@router.post("/{document_id}/summary", response_model=SummaryResponse)
+def summarize_document(
+    document_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    document = get_user_document(db, document_id, current_user)
+
+    if not document.extracted_text:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="This document has no text to summarize",
+        )
+
+    return SummaryResponse(summary=generate_summary(document.extracted_text))
