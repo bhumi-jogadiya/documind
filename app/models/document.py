@@ -1,4 +1,4 @@
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy import Column, DateTime, ForeignKey, Index, Integer, String, Text, func
 from sqlalchemy.dialects.mysql import LONGTEXT
 from sqlalchemy.orm import relationship
 
@@ -22,7 +22,10 @@ class Document(Base):
 
 class DocumentChunk(Base):
     __tablename__ = "document_chunks"
-
+    __table_args__ = (
+        Index("ft_chunk_text", "chunk_text", mysql_prefix="FULLTEXT"),
+    )
+    
     chunk_id = Column(Integer, primary_key=True, index=True)
     document_id = Column(Integer, ForeignKey("documents.document_id", ondelete="CASCADE"), nullable=False)
     chunk_text = Column(Text, nullable=False)
