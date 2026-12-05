@@ -1,4 +1,5 @@
-from app.routers import auth
+from app.routers import auth, documents
+
 from fastapi import Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -14,6 +15,7 @@ app = FastAPI(
     version=APP_VERSION,
 )
 app.include_router(auth.router)
+app.include_router(documents.router)
 
 @app.get("/health")
 def health_check():
