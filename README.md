@@ -15,3 +15,7 @@ Python, FastAPI, MySQL, Gemini API, pypdf, HTML/CSS/JavaScript
 See ROADMAP.md
 
 ![ER Diagram](docs/er-diagram.png)
+
+- Upload PDF and TXT documents with validation (type, size, content)
+- Page-by-page text extraction with pypdf
+- Per-user document access control
