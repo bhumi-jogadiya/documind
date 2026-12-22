@@ -8,7 +8,7 @@
 </head>
 <body>
   <header class="topbar">
-    <h1>DocuMind</h1>
+    <div class="brand"><span class="brand-logo">D</span> DocuMind</div>
     <button id="logout-btn" class="btn secondary" type="button">Logout</button>
   </header>
 
@@ -16,7 +16,13 @@
     <section class="card">
       <h2>Upload a document</h2>
       <form id="upload-form">
-        <input type="file" id="file-input" accept=".pdf,.txt" required>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="file-input" class="visually-hidden" accept=".pdf,.txt">
+          <span class="dropzone-icon">&#8679;</span>
+          <span><strong>Click to choose</strong> or drag a file here</span>
+          <small>PDF or TXT, up to 10 MB</small>
+          <span id="file-name" class="file-name"></span>
+        </label>
         <button id="upload-btn" type="submit">Upload</button>
       </form>
       <p id="message" class="message" role="alert"></p>
@@ -30,7 +36,7 @@
 
     <section id="summary-box" class="card" hidden>
       <h2 id="summary-title">Summary</h2>
-      <p id="summary-text"></p>
+      <div id="summary-text" class="rich"></div>
     </section>
   </main>
 

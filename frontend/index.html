@@ -7,39 +7,52 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="auth-card">
-    <h1>DocuMind</h1>
-    <p class="subtitle">Ask questions about your documents</p>
+  <main class="auth-page">
+    <section class="auth-hero">
+      <div class="brand"><span class="brand-logo">D</span> DocuMind</div>
+      <h1>Chat with your documents</h1>
+      <p>Upload a PDF or text file and get answers with page references, without reading every page.</p>
+      <ul>
+        <li>Answers grounded in your own document</li>
+        <li>Sources shown with every reply</li>
+        <li>Your files stay private to your account</li>
+      </ul>
+    </section>
 
-    <div class="tabs">
-      <button id="tab-login" class="tab active" type="button">Login</button>
-      <button id="tab-signup" class="tab" type="button">Sign up</button>
-    </div>
+    <section class="auth-card">
+      <h1>Welcome</h1>
+      <p class="subtitle">Log in or create an account to continue</p>
 
-    <form id="login-form">
-      <label>Email
-        <input type="email" id="login-email" required>
-      </label>
-      <label>Password
-        <input type="password" id="login-password" required>
-      </label>
-      <button type="submit">Login</button>
-    </form>
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Login</button>
+        <button id="tab-signup" class="tab" type="button">Sign up</button>
+      </div>
 
-    <form id="signup-form" hidden>
-      <label>Name
-        <input type="text" id="signup-name" minlength="2" required>
-      </label>
-      <label>Email
-        <input type="email" id="signup-email" required>
-      </label>
-      <label>Password (at least 8 characters)
-        <input type="password" id="signup-password" minlength="8" required>
-      </label>
-      <button type="submit">Create account</button>
-    </form>
+      <form id="login-form">
+        <label>Email
+          <input type="email" id="login-email" required>
+        </label>
+        <label>Password
+          <input type="password" id="login-password" required>
+        </label>
+        <button type="submit">Login</button>
+      </form>
 
-    <p id="message" class="message" role="alert"></p>
+      <form id="signup-form" hidden>
+        <label>Name
+          <input type="text" id="signup-name" minlength="2" required>
+        </label>
+        <label>Email
+          <input type="email" id="signup-email" required>
+        </label>
+        <label>Password (at least 8 characters)
+          <input type="password" id="signup-password" minlength="8" required>
+        </label>
+        <button type="submit">Create account</button>
+      </form>
+
+      <p id="message" class="message" role="alert"></p>
+    </section>
   </main>
 
   <script src="js/api.js"></script>
