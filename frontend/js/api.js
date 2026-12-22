@@ -56,3 +56,43 @@ async function apiFetch(path, options = {}) {
   }
   return response.json();
 }
+function appendInline(parent, text) {
+  text.split(/(\*\*[^*]+\*\*)/g).forEach((part) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const strong = document.createElement("strong");
+      strong.textContent = part.slice(2, -2);
+      parent.append(strong);
+    } else if (part) {
+      parent.append(part);
+    }
+  });
+}
+
+function renderRichText(container, text) {
+  container.textContent = "";
+  let list = null;
+
+  text.split("\n").forEach((rawLine) => {
+    const line = rawLine.trim();
+    const bullet = line.match(/^[*-]\s+(.*)$/);
+
+    if (bullet) {
+      if (!list) {
+        list = document.createElement("ul");
+        container.append(list);
+      }
+      const item = document.createElement("li");
+      appendInline(item, bullet[1]);
+      list.append(item);
+      return;
+    }
+
+    list = null;
+    if (!line) {
+      return;
+    }
+    const paragraph = document.createElement("p");
+    appendInline(paragraph, line);
+    container.append(paragraph);
+  });
+}

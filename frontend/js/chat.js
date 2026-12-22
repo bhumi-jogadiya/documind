@@ -14,29 +14,62 @@ const messageEl = document.getElementById("message");
 
 document.getElementById("chat-title").textContent = params.get("doc") || "Chat";
 
+function scrollToBottom() {
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
 function addMessage(role, text, sources) {
   const bubble = document.createElement("div");
   bubble.className = "msg " + role;
 
-  const paragraph = document.createElement("p");
-  paragraph.textContent = text;
-  bubble.append(paragraph);
+  const body = document.createElement("div");
+  body.className = "msg-body";
+  if (role === "assistant") {
+    body.classList.add("rich");
+    renderRichText(body, text);
+  } else {
+    body.textContent = text;
+  }
+  bubble.append(body);
 
   if (sources && sources.length > 0) {
-    const box = document.createElement("div");
-    box.className = "sources";
-    box.append("Sources:");
+    const details = document.createElement("details");
+    details.className = "sources";
+
+    const summary = document.createElement("summary");
+    summary.textContent = `Sources (${sources.length})`;
+    details.append(summary);
+
     sources.forEach((source) => {
-      const line = document.createElement("div");
-      const page = source.page_number ? "Page " + source.page_number : "Page ?";
-      line.textContent = page + ": " + source.snippet + "...";
-      box.append(line);
+      const row = document.createElement("div");
+      row.className = "source";
+      const page = document.createElement("span");
+      page.className = "source-page";
+      page.textContent = source.page_number ? "Page " + source.page_number : "Page ?";
+      row.append(page, source.snippet + "...");
+      details.append(row);
     });
-    bubble.append(box);
+    bubble.append(details);
   }
 
   messagesEl.append(bubble);
-  messagesEl.scrollTop = messagesEl.scrollHeight;
+  scrollToBottom();
+  return bubble;
+}
+
+function addTyping() {
+  const bubble = document.createElement("div");
+  bubble.className = "msg assistant";
+  const dots = document.createElement("span");
+  dots.className = "typing";
+  dots.append(
+    document.createElement("i"),
+    document.createElement("i"),
+    document.createElement("i")
+  );
+  bubble.append(dots);
+  messagesEl.append(bubble);
+  scrollToBottom();
   return bubble;
 }
 
@@ -63,7 +96,7 @@ form.addEventListener("submit", async (event) => {
   questionInput.value = "";
   sendBtn.disabled = true;
   showMessage(messageEl, "", false);
-  const pending = addMessage("assistant pending", "Thinking...");
+  const pending = addTyping();
 
   try {
     const result = await apiFetch(`/chat/sessions/${sessionId}/ask`, {
