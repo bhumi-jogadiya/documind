@@ -152,7 +152,7 @@ ruff check .
 - Summaries use the first 30,000 characters of a document.
 - Large uploads are processed inside the request. A background job queue would be better for big files.
 - Planned: refresh tokens, rate limiting and password reset.
-
+- Responsive UI with automatic dark mode, drag-and-drop upload, formatted answers and collapsible sources
 ## License
 
 MIT
