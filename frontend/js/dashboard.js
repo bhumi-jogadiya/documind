@@ -6,11 +6,41 @@ const emptyEl = document.getElementById("empty");
 const uploadForm = document.getElementById("upload-form");
 const fileInput = document.getElementById("file-input");
 const uploadBtn = document.getElementById("upload-btn");
+const dropzone = document.getElementById("dropzone");
+const fileNameEl = document.getElementById("file-name");
 const summaryBox = document.getElementById("summary-box");
 const summaryTitle = document.getElementById("summary-title");
 const summaryText = document.getElementById("summary-text");
 
 document.getElementById("logout-btn").addEventListener("click", logout);
+
+function showSelectedFile() {
+  const file = fileInput.files[0];
+  fileNameEl.textContent = file ? file.name : "";
+}
+
+fileInput.addEventListener("change", showSelectedFile);
+
+["dragenter", "dragover"].forEach((type) => {
+  dropzone.addEventListener(type, (event) => {
+    event.preventDefault();
+    dropzone.classList.add("dragover");
+  });
+});
+
+["dragleave", "drop"].forEach((type) => {
+  dropzone.addEventListener(type, (event) => {
+    event.preventDefault();
+    dropzone.classList.remove("dragover");
+  });
+});
+
+dropzone.addEventListener("drop", (event) => {
+  if (event.dataTransfer.files.length > 0) {
+    fileInput.files = event.dataTransfer.files;
+    showSelectedFile();
+  }
+});
 
 function makeButton(label, className, onClick) {
   const button = document.createElement("button");
@@ -21,15 +51,25 @@ function makeButton(label, className, onClick) {
   return button;
 }
 
+function fileBadge(filename) {
+  const extension = filename.includes(".") ? filename.split(".").pop().toUpperCase() : "";
+  return extension && extension.length <= 4 ? extension : "FILE";
+}
+
 function renderDocument(doc) {
   const item = document.createElement("li");
   item.className = "doc-item";
 
+  const badge = document.createElement("div");
+  badge.className = "doc-badge";
+  badge.textContent = fileBadge(doc.filename);
+
   const info = document.createElement("div");
+  info.className = "doc-info";
   const title = document.createElement("strong");
   title.textContent = doc.filename;
   const date = document.createElement("small");
-  date.textContent = doc.created_at ? new Date(doc.created_at).toLocaleDateString() : "";
+  date.textContent = doc.created_at ? "Uploaded " + new Date(doc.created_at).toLocaleDateString() : "";
   info.append(title, date);
 
   const actions = document.createElement("div");
@@ -40,7 +80,7 @@ function renderDocument(doc) {
     makeButton("Delete", "btn danger", () => removeDocument(doc))
   );
 
-  item.append(info, actions);
+  item.append(badge, info, actions);
   listEl.append(item);
 }
 
@@ -59,6 +99,7 @@ uploadForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const file = fileInput.files[0];
   if (!file) {
+    showMessage(messageEl, "Choose a PDF or TXT file first", true);
     return;
   }
 
@@ -70,6 +111,7 @@ uploadForm.addEventListener("submit", async (event) => {
   try {
     await apiFetch("/documents/upload", { method: "POST", body: data });
     uploadForm.reset();
+    showSelectedFile();
     showMessage(messageEl, "Uploaded successfully", false);
     await loadDocuments();
   } catch (error) {
@@ -87,7 +129,7 @@ async function summarize(doc, button) {
   try {
     const result = await apiFetch(`/documents/${doc.document_id}/summary`, { method: "POST" });
     summaryTitle.textContent = "Summary: " + doc.filename;
-    summaryText.textContent = result.summary;
+    renderRichText(summaryText, result.summary);
     summaryBox.hidden = false;
     summaryBox.scrollIntoView({ behavior: "smooth" });
   } catch (error) {
